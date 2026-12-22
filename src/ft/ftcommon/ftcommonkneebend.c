@@ -91,7 +91,8 @@ sb32 ftCommonKneeBendCheckButtonTap(FTStruct *fp)
 s32 ftCommonKneeBendGetInputTypeCommon(FTStruct *fp)
 {
 #ifdef PORT
-    sb32 tap_jump_disabled = port_enhancement_tap_jump_disabled(fp->player);
+    /* The option belongs to the player: a CPU jumps and recovers with stick inputs. */
+    sb32 tap_jump_disabled = (fp->pkind == nFTPlayerKindMan) && port_enhancement_tap_jump_disabled(fp->player);
 #else
     sb32 tap_jump_disabled = FALSE;
 #endif
@@ -132,7 +133,8 @@ sb32 ftCommonKneeBendCheckInterruptCommon(GObj *fighter_gobj)
 s32 ftCommonKneeBendGetInputTypeRun(FTStruct *fp)
 {
 #ifdef PORT
-    sb32 tap_jump_disabled = port_enhancement_tap_jump_disabled(fp->player);
+    /* The option belongs to the player: a CPU jumps and recovers with stick inputs. */
+    sb32 tap_jump_disabled = (fp->pkind == nFTPlayerKindMan) && port_enhancement_tap_jump_disabled(fp->player);
 #else
     sb32 tap_jump_disabled = FALSE;
 #endif

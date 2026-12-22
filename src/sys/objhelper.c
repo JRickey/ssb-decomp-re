@@ -284,13 +284,14 @@ void gcEndProcessAll(GObj *gobj)
 
 #ifdef PORT
     /* PORT crash-diag: warn if any proc pointer looks like a zombie before
-     * we dereference it (low address or misaligned). Non-blocking. */
+     * we dereference it (N64 segment range or misaligned). Non-blocking.
+     * The host heap can sit anywhere above that range. */
 #endif
     while (current_gobjproc != NULL)
     {
 #ifdef PORT
         uintptr_t p = (uintptr_t)current_gobjproc;
-        if (p < (uintptr_t)0x100000000ULL || (p & 0x7) != 0) {
+        if (p < (uintptr_t)0x10000000 || (p & 0x7) != 0) {
             port_log("SSB64: gcEndProcessAll SUSPECT proc=%p gobj=%p "
                      "(low addr or unaligned)\n",
                      (void*)current_gobjproc, (void*)gobj);

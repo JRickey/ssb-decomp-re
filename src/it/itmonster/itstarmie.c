@@ -291,6 +291,10 @@ void itStarmieNFollowInitVars(GObj *item_gobj)
 #endif
     s32 players = 0;
 
+#ifdef PORT
+    victim_gobj = NULL;
+#endif
+
     while (fighter_gobj != NULL)
     {
         FTStruct *fp = ftGetStruct(fighter_gobj);
@@ -322,6 +326,18 @@ void itStarmieNFollowInitVars(GObj *item_gobj)
 
         continue;
     }
+#ifdef PORT
+    /* The original leaves victim_gobj uninitialized when no opponent is left,
+     * which is a wild pointer here. Follow the owner instead. */
+    if (victim_gobj == NULL)
+    {
+        victim_gobj = ip->owner_gobj;
+    }
+    if (victim_gobj == NULL)
+    {
+        return;
+    }
+#endif
     itStarmieNFollowFindFollowPlayerLR(item_gobj, victim_gobj);
 
     if (ip->kind == nITKindStarmie)

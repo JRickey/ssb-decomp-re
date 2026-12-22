@@ -1023,8 +1023,17 @@ s32 mnVSResultsGetPlayerCountAhead(s32 player)
 // 0x80133810
 s32 mnVSResultsGetSpot(s32 player)
 {
+#ifdef PORT
+	/* The losers of a team battle share place 1 with two or more players ahead,
+	 * so the aheads index goes negative. On the N64 that reads the end of places,
+	 * which sits right below aheads on the stack (sp+0x2C and sp+0x40). Keep both
+	 * in one array, in that order, so the read is defined and gives the same value. */
+	sb32 places[/* */] = { 0, 0, 1, 1, 1, /* aheads */ 0, 0, 1, 1 };
+	sb32 *aheads = &places[5];
+#else
 	sb32 aheads[/* */] = { 0, 0, 1, 1 };
 	sb32 places[/* */] = { 0, 0, 1, 1, 1 };
+#endif
 
 	return sMNVSResultsPlaces[player] + aheads[sMNVSResultsPlaces[player] - mnVSResultsGetPlayerCountAhead(player)] + places[mnVSResultsGetPlayerCountPlace(sMNVSResultsPlaces[player])];
 }

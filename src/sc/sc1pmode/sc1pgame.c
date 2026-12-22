@@ -1060,6 +1060,15 @@ void sc1PGameSetupStageAll(void)
     gSCManagerBattleState->gkind = stagesetup->gkind;
     gSCManagerBattleState->is_team_attack = comsetup->is_team_attack;
 #ifdef PORT
+    /* Co-op: both players are on team 0 with is_team_battle forced TRUE, so
+     * the stage tables' is_team_attack would let them hit each other.
+     * Friendly fire is off by default, opt-in via the port menu. */
+    if (sc1PManagerIsCoopActive())
+    {
+        extern int port_classic_coop_friendly_fire(void);
+        gSCManagerBattleState->is_team_attack = port_classic_coop_friendly_fire() ? TRUE : FALSE;
+    }
+
     /* Co-op: the blanket clear above wiped P2's slot — re-activate it on
      * every common stage and the Master Hand fight. */
     if (sc1PManagerIsCoopActive() && (gSCManagerSceneData.spgame_stage <= nSC1PGameStageCommonEnd))

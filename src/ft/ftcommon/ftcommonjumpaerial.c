@@ -268,7 +268,8 @@ sb32 ftCommonJumpAerialMultiCheckJumpButtonHold(FTStruct *fp)
 s32 ftCommonJumpAerialMultiGetJumpInputType(FTStruct *fp)
 {
 #ifdef PORT
-    sb32 tap_jump_disabled = port_enhancement_tap_jump_disabled(fp->player);
+    /* The option belongs to the player: a CPU jumps and recovers with stick inputs. */
+    sb32 tap_jump_disabled = (fp->pkind == nFTPlayerKindMan) && port_enhancement_tap_jump_disabled(fp->player);
 #else
     sb32 tap_jump_disabled = FALSE;
 #endif
